@@ -84,12 +84,22 @@ const refreshAccessToken = async(req,res) => {
         return res.status(200).json({success:'New token created',accessToken:newAccessToken});
     } catch (error) {
         console.log(error);
-        return res.status(500).json({err:'Invalid or expired token'});
+        return res.status(401).json({err:'Invalid or expired token'});
+    }
+}
+
+const logoutUser = async(req,res) => {
+    try {
+        res.clearCookie('refreshToken');
+        return res.status(200).json({success:'User logged out successfully'});
+    } catch (error) {
+        return res.status(500).json({err:'Internal Server Error'})
     }
 }
 
 export default {
     registerUser,
     loginUser,
-    refreshAccessToken
+    refreshAccessToken,
+    logoutUser
 }

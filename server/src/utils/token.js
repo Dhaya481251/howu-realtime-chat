@@ -12,7 +12,7 @@ const generateRefreshToken = (userId) => {
     return jwt.sign(
         {userId},
         process.env.JWT_SECRET,
-        {expiresIn:'10s'}
+        {expiresIn:'7d'}
     )
 }
 

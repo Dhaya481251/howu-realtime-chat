@@ -9,4 +9,5 @@ router.post('/register',authController.registerUser);
 router.post('/login',authController.loginUser);
 router.get('/profile',authMiddleware,profileController.getProfile);
 router.post('/refresh',authController.refreshAccessToken);
+router.post('/logout',authController.logoutUser);
 export default router;
